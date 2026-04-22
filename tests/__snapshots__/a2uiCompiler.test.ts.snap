@@ -1,0 +1,227 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`compileRestaurantIntentToA2ui > compiles a stable v0.9 message sequence 1`] = `
+[
+  {
+    "createSurface": {
+      "catalogId": "https://a2ui.org/specification/v0_9/basic_catalog.json",
+      "surfaceId": "restaurant-booking",
+    },
+    "version": "v0.9",
+  },
+  {
+    "updateDataModel": {
+      "path": "/booking",
+      "surfaceId": "restaurant-booking",
+      "value": {
+        "cuisine": "Italian",
+        "dateTime": "tomorrow at 7 PM",
+        "location": "Hayes Valley",
+        "partySize": "2",
+      },
+    },
+    "version": "v0.9",
+  },
+  {
+    "updateDataModel": {
+      "path": "/restaurants",
+      "surfaceId": "restaurant-booking",
+      "value": [
+        {
+          "area": "Hayes Valley",
+          "availability": "7:00 PM",
+          "cuisine": "Italian",
+          "id": "bella-sera",
+          "name": "Bella Sera",
+          "note": "Quiet tables and fresh pasta.",
+        },
+      ],
+    },
+    "version": "v0.9",
+  },
+  {
+    "updateComponents": {
+      "components": [
+        {
+          "children": [
+            "header-card",
+            "details-card",
+            "restaurant-list-title",
+            "restaurant-bella-sera",
+            "actions-row",
+          ],
+          "component": "Column",
+          "id": "root",
+        },
+        {
+          "child": "header-column",
+          "component": "Card",
+          "id": "header-card",
+        },
+        {
+          "children": [
+            "title",
+            "summary",
+          ],
+          "component": "Column",
+          "id": "header-column",
+        },
+        {
+          "component": "Text",
+          "id": "title",
+          "text": "Dinner near Hayes Valley",
+          "variant": "h1",
+        },
+        {
+          "component": "Text",
+          "id": "summary",
+          "text": "A two-person Italian reservation for tomorrow evening.",
+        },
+        {
+          "child": "details-column",
+          "component": "Card",
+          "id": "details-card",
+        },
+        {
+          "children": [
+            "party-size",
+            "date-time",
+            "cuisine",
+            "location",
+          ],
+          "component": "Column",
+          "id": "details-column",
+        },
+        {
+          "component": "TextField",
+          "id": "party-size",
+          "label": "Party size",
+          "value": {
+            "path": "/booking/partySize",
+          },
+          "variant": "number",
+        },
+        {
+          "component": "TextField",
+          "id": "date-time",
+          "label": "Date and time",
+          "value": {
+            "path": "/booking/dateTime",
+          },
+        },
+        {
+          "component": "TextField",
+          "id": "cuisine",
+          "label": "Cuisine",
+          "value": {
+            "path": "/booking/cuisine",
+          },
+        },
+        {
+          "component": "TextField",
+          "id": "location",
+          "label": "Location",
+          "value": {
+            "path": "/booking/location",
+          },
+        },
+        {
+          "component": "Text",
+          "id": "restaurant-list-title",
+          "text": "Candidate restaurants",
+          "variant": "h2",
+        },
+        {
+          "child": "restaurant-bella-sera-body",
+          "component": "Card",
+          "id": "restaurant-bella-sera",
+        },
+        {
+          "children": [
+            "restaurant-bella-sera-name",
+            "restaurant-bella-sera-meta",
+            "restaurant-bella-sera-note",
+          ],
+          "component": "Column",
+          "id": "restaurant-bella-sera-body",
+        },
+        {
+          "component": "Text",
+          "id": "restaurant-bella-sera-name",
+          "text": "Bella Sera",
+          "variant": "h3",
+        },
+        {
+          "component": "Text",
+          "id": "restaurant-bella-sera-meta",
+          "text": "Italian / Hayes Valley / 7:00 PM",
+        },
+        {
+          "component": "Text",
+          "id": "restaurant-bella-sera-note",
+          "text": "Quiet tables and fresh pasta.",
+        },
+        {
+          "align": "center",
+          "children": [
+            "action-confirm-reservation",
+            "action-refine-search",
+          ],
+          "component": "Row",
+          "id": "actions-row",
+        },
+        {
+          "action": {
+            "event": {
+              "context": {
+                "booking": {
+                  "path": "/booking",
+                },
+                "restaurants": {
+                  "path": "/restaurants",
+                },
+              },
+              "name": "confirm-reservation",
+            },
+          },
+          "child": "action-confirm-reservation-label",
+          "component": "Button",
+          "id": "action-confirm-reservation",
+          "variant": "primary",
+        },
+        {
+          "action": {
+            "event": {
+              "context": {
+                "booking": {
+                  "path": "/booking",
+                },
+                "restaurants": {
+                  "path": "/restaurants",
+                },
+              },
+              "name": "refine-search",
+            },
+          },
+          "child": "action-refine-search-label",
+          "component": "Button",
+          "id": "action-refine-search",
+          "variant": "default",
+        },
+        {
+          "component": "Text",
+          "id": "action-confirm-reservation-label",
+          "text": "Confirm reservation",
+        },
+        {
+          "component": "Text",
+          "id": "action-refine-search-label",
+          "text": "Refine search",
+        },
+      ],
+      "surfaceId": "restaurant-booking",
+    },
+    "version": "v0.9",
+  },
+]
+`;
