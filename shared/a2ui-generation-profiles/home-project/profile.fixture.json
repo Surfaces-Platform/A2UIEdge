@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_generation_profile",
+  "profile_id": "home-project.a2ui-generation-profile.v0_1",
+  "feature_intent": "Generate a home project planning surface with constrained A2UI output.",
+  "surface_domain": "home-project",
+  "allowed_a2ui_components": ["Column", "Row", "Card", "Text", "TextField", "Button", "Tabs"],
+  "visual_rules": {
+    "recipe_id": "elevated-consistent-v1",
+    "surface_tone": "monochrome",
+    "density": "comfortable",
+    "hierarchy": { "page_title": "h1", "section": "h2", "item": "h3" },
+    "grouping": {
+      "header_card": true,
+      "details_card": true,
+      "section_cards": true,
+      "tabbed_repeated_entities": true
+    },
+    "action_emphasis": { "max_primary_actions": 1, "secondary_variant": "borderless" },
+    "theme": { "primaryColor": "#111111", "agentDisplayName": "AJKit" }
+  },
+  "layout_rules": {
+    "min_items": 2,
+    "max_items": 5,
+    "max_primary_actions": 3,
+    "required_component_ids": ["root", "header-card", "context-details-card", "criteria-card", "item-tabs", "actions-row"],
+    "required_sections": ["project context", "planning criteria", "project tasks", "primary actions"]
+  },
+  "data_rules": {
+    "context_path": "/project",
+    "items_path": "/tasks",
+    "criteria_key": "planningCriteria",
+    "required_context_fields": ["space", "weekendWindow", "budget", "skillLevel", "objective"],
+    "required_item_fields": ["id", "title", "phase", "priority", "estimatedTime", "summary", "materials", "risks", "nextStep", "ownerSuggestion"],
+    "min_criteria": 3,
+    "max_criteria": 5,
+    "min_details_per_item": 2,
+    "max_details_per_item": 5,
+    "min_supports_per_item": 1,
+    "max_supports_per_item": 4,
+    "required_data_paths": ["/project", "/tasks", "/project/space", "/project/weekendWindow", "/project/budget", "/project/skillLevel", "/project/objective"]
+  },
+  "action_rules": {
+    "allowed_event_ids": ["revise-scope", "build-materials-list", "schedule-steps"],
+    "required_context_paths": ["/project", "/tasks"],
+    "rules": [
+      "Actions must be serializable A2UI event payloads.",
+      "Actions must include project and task context paths.",
+      "Generated home project surfaces must not claim real purchasing, contractor booking, permit filing, or calendar side effects."
+    ]
+  },
+  "accessibility_rules": {
+    "visible_labels": ["Every TextField must have a visible label.", "Tabs must expose visible task labels.", "Every Button must resolve to visible text."],
+    "heading_hierarchy": ["One h1 title is required.", "Project context, planning criteria, tasks, and next-step areas must use h2 headings."],
+    "button_text": ["Button labels must be user-actionable and non-empty."],
+    "focus_safe_actions": ["Tabs and buttons must use approved serializable actions and must not perform direct side effects."]
+  },
+  "runtime_budget": { "max_message_count": 4, "max_surface_components": 180, "ajkit_hot_path_calls": 0 },
+  "provenance": {
+    "workflow_id": "workflow.ai-ui-generation",
+    "guardrail_ids": ["guardrail.spec-completeness", "guardrail.frontend-output-contract", "guardrail.runtime-cost", "guardrail.provenance-escalation"],
+    "guideline_profile_ids": ["guideline-profile.ai-ui-generation-authority", "guideline-profile.ai-ui-review-checks"],
+    "constraint_pack_ids": ["constraint-pack.ai-ui-no-design-system"],
+    "example_ids": ["example.ui-generation.component-mapping-name-only-drift", "example.ui-generation.primitive-sprawl-drift", "example.ui-generation.missing-accessibility-api-drift"],
+    "exported_by": "agenticjudgmentkit-mcp"
+  },
+  "escalation_items": [
+    "Escalate when the surface needs components outside the approved A2UI set.",
+    "Escalate when requested home project actions imply real purchases, contractor scheduling, permit filing, safety-critical work, or calendar changes.",
+    "Escalate when generated intent cannot satisfy required data, layout, action, or accessibility rules."
+  ]
+}

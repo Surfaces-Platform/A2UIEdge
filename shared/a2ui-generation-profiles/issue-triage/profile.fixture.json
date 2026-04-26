@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_generation_profile",
+  "profile_id": "issue-triage.a2ui-generation-profile.v0_1",
+  "feature_intent": "Generate an engineering issue triage surface with constrained A2UI output.",
+  "surface_domain": "issue-triage",
+  "allowed_a2ui_components": [
+    "Column",
+    "Row",
+    "Card",
+    "Text",
+    "TextField",
+    "Button",
+    "Tabs"
+  ],
+  "visual_rules": {
+    "recipe_id": "elevated-consistent-v1",
+    "surface_tone": "monochrome",
+    "density": "comfortable",
+    "hierarchy": {
+      "page_title": "h1",
+      "section": "h2",
+      "item": "h3"
+    },
+    "grouping": {
+      "header_card": true,
+      "details_card": true,
+      "section_cards": true,
+      "tabbed_repeated_entities": true
+    },
+    "action_emphasis": {
+      "max_primary_actions": 1,
+      "secondary_variant": "borderless"
+    },
+    "theme": {
+      "primaryColor": "#111111",
+      "agentDisplayName": "AJKit"
+    }
+  },
+  "layout_rules": {
+    "min_issues": 2,
+    "max_issues": 5,
+    "max_primary_actions": 3,
+    "required_component_ids": [
+      "root",
+      "header-card",
+      "triage-details-card",
+      "criteria-card",
+      "issue-tabs",
+      "actions-row"
+    ],
+    "required_sections": [
+      "triage details",
+      "triage criteria",
+      "issue tabs",
+      "recommendation area",
+      "primary actions"
+    ]
+  },
+  "data_rules": {
+    "required_triage_fields": [
+      "team",
+      "sprint",
+      "releaseWindow",
+      "triageGoal"
+    ],
+    "required_issue_fields": [
+      "id",
+      "title",
+      "severity",
+      "area",
+      "customerImpact",
+      "summary",
+      "reproSteps",
+      "evidence",
+      "recommendation",
+      "ownerSuggestion"
+    ],
+    "min_triage_criteria": 3,
+    "max_triage_criteria": 5,
+    "min_repro_steps_per_issue": 2,
+    "max_repro_steps_per_issue": 4,
+    "min_evidence_items_per_issue": 2,
+    "max_evidence_items_per_issue": 4,
+    "required_data_paths": [
+      "/triage",
+      "/issues",
+      "/triage/summary",
+      "/triage/team",
+      "/triage/sprint",
+      "/triage/releaseWindow",
+      "/triage/triageGoal"
+    ]
+  },
+  "action_rules": {
+    "allowed_event_ids": [
+      "assign-owner",
+      "prioritize-fix",
+      "request-more-info"
+    ],
+    "required_context_paths": [
+      "/triage",
+      "/issues"
+    ],
+    "rules": [
+      "Actions must be serializable A2UI event payloads.",
+      "Actions must include triage and issues context paths.",
+      "Generated issue triage surfaces must not imply real incident paging, deployment, or ticket mutations."
+    ]
+  },
+  "accessibility_rules": {
+    "visible_labels": [
+      "Every TextField must have a visible label.",
+      "Tabs must expose visible issue labels.",
+      "Every Button must resolve to visible text."
+    ],
+    "heading_hierarchy": [
+      "One h1 title is required.",
+      "Triage details, triage criteria, issues, and recommendation areas must be introduced with h2 headings."
+    ],
+    "button_text": [
+      "Button labels must be user-actionable and non-empty."
+    ],
+    "focus_safe_actions": [
+      "Tabs and buttons must use approved serializable actions and must not perform direct side effects."
+    ]
+  },
+  "runtime_budget": {
+    "max_message_count": 4,
+    "max_surface_components": 188,
+    "ajkit_hot_path_calls": 0
+  },
+  "provenance": {
+    "workflow_id": "workflow.ai-ui-generation",
+    "guardrail_ids": [
+      "guardrail.spec-completeness",
+      "guardrail.frontend-output-contract",
+      "guardrail.runtime-cost",
+      "guardrail.provenance-escalation"
+    ],
+    "guideline_profile_ids": [
+      "guideline-profile.ai-ui-generation-authority",
+      "guideline-profile.ai-ui-review-checks"
+    ],
+    "constraint_pack_ids": [
+      "constraint-pack.ai-ui-no-design-system"
+    ],
+    "example_ids": [
+      "example.ui-generation.component-mapping-name-only-drift",
+      "example.ui-generation.primitive-sprawl-drift",
+      "example.ui-generation.missing-accessibility-api-drift"
+    ],
+    "exported_by": "agenticjudgmentkit-mcp"
+  },
+  "escalation_items": [
+    "Escalate when the surface needs components outside the approved A2UI set.",
+    "Escalate when requested triage actions imply real ticket mutation, paging, deployment, or external side effects.",
+    "Escalate when generated intent cannot satisfy required data, layout, action, or accessibility rules."
+  ]
+}

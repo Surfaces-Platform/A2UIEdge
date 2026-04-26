@@ -34,4 +34,13 @@ describe('RestaurantUiIntentSchema', () => {
     const { title: _title, ...missingTitle } = validIntent;
     expect(() => parseRestaurantUiIntent(missingTitle)).toThrow();
   });
+
+  it('rejects unapproved action ids', () => {
+    expect(() =>
+      parseRestaurantUiIntent({
+        ...validIntent,
+        primaryActions: [{ id: 'view-reservation', label: 'View reservation' }],
+      }),
+    ).toThrow();
+  });
 });

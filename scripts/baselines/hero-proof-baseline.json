@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_hero_baseline",
+  "label": "Restaurant Italian-to-Japanese hero proof baseline, 2026-04-24",
+  "establishedAt": "2026-04-24T17:43:41.256Z",
+  "sourceReport": "output/hero-proof/hero-proof-2026-04-24T17-43-16-106Z.json",
+  "required": {
+    "scoreMin": 3,
+    "initialDirectiveMode": "model-directed",
+    "continuationDirectiveMode": "model-directed",
+    "initialTransport": "loopback-http",
+    "continuationTransport": "loopback-http",
+    "initialVisualProfile": "neutral.warm.v1",
+    "continuationVisualProfile": "neutral.cool.v1",
+    "continuationStatuses": ["coherent", "repaired"],
+    "visualDelta": true,
+    "contentDelta": true,
+    "layoutDelta": true,
+    "staleContentFindingsMax": 0
+  },
+  "latency": {
+    "ajkitProfileMs": {
+      "baselineMs": 150,
+      "maxMs": 1000
+    },
+    "ajkitInitialDirectiveMs": {
+      "baselineMs": 3015,
+      "maxMs": 6000
+    },
+    "ajkitContinuationDirectiveMs": {
+      "baselineMs": 2652,
+      "maxMs": 6000
+    },
+    "appInitialGenerateMs": {
+      "baselineMs": 8490,
+      "maxMs": 12000
+    },
+    "appContinuationMs": {
+      "baselineMs": 9453,
+      "maxMs": 15000
+    },
+    "generateMs": {
+      "baselineMs": 88,
+      "maxMs": 250
+    },
+    "editContinuationMs": {
+      "baselineMs": 55,
+      "maxMs": 250
+    }
+  }
+}

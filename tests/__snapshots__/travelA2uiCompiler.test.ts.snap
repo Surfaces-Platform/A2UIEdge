@@ -1,0 +1,471 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`compileTravelIntentToA2ui > compiles a stable v0.9 message sequence 1`] = `
+[
+  {
+    "createSurface": {
+      "catalogId": "https://a2ui.org/specification/v0_9/basic_catalog.json",
+      "surfaceId": "travel-itinerary",
+    },
+    "version": "v0.9",
+  },
+  {
+    "updateDataModel": {
+      "path": "/trip",
+      "surfaceId": "travel-itinerary",
+      "value": {
+        "budget": "$900",
+        "dates": "Friday to Sunday",
+        "destination": "Portland",
+        "lodging": {
+          "area": "Pearl District",
+          "rationale": "Walkable restaurants, transit, and easy access to downtown.",
+        },
+        "pace": "relaxed",
+        "travelers": "2",
+      },
+    },
+    "version": "v0.9",
+  },
+  {
+    "updateDataModel": {
+      "path": "/days",
+      "surfaceId": "travel-itinerary",
+      "value": [
+        {
+          "activities": [
+            {
+              "duration": "1 hour",
+              "id": "arrive-check-in",
+              "location": "Pearl District",
+              "note": "Settle in before dinner.",
+              "timeOfDay": "Afternoon",
+              "title": "Arrive and check in",
+            },
+            {
+              "duration": "3 hours",
+              "id": "dinner-walk",
+              "location": "Northwest Portland",
+              "note": "Pick a casual restaurant and walk nearby streets.",
+              "timeOfDay": "Evening",
+              "title": "Dinner and walk",
+            },
+          ],
+          "id": "day-one",
+          "theme": "Arrival and neighborhood food",
+          "title": "Day 1",
+        },
+        {
+          "activities": [
+            {
+              "duration": "2 hours",
+              "id": "farmers-market",
+              "location": "PSU",
+              "note": "Sample local food and coffee.",
+              "timeOfDay": "Morning",
+              "title": "Farmers market",
+            },
+            {
+              "duration": "3 hours",
+              "id": "japanese-garden",
+              "location": "Washington Park",
+              "note": "Keep the afternoon slow and scenic.",
+              "timeOfDay": "Afternoon",
+              "title": "Japanese Garden",
+            },
+          ],
+          "id": "day-two",
+          "theme": "Markets and gardens",
+          "title": "Day 2",
+        },
+      ],
+    },
+    "version": "v0.9",
+  },
+  {
+    "updateComponents": {
+      "components": [
+        {
+          "children": [
+            "header-card",
+            "trip-details-card",
+            "days-title",
+            "days-tabs",
+            "logistics-card",
+            "actions-row",
+          ],
+          "component": "Column",
+          "id": "root",
+        },
+        {
+          "child": "header-column",
+          "component": "Card",
+          "id": "header-card",
+        },
+        {
+          "children": [
+            "title",
+            "summary",
+            "experience-no-side-effects",
+          ],
+          "component": "Column",
+          "id": "header-column",
+        },
+        {
+          "component": "Text",
+          "id": "title",
+          "text": "Portland weekend",
+          "variant": "h1",
+        },
+        {
+          "component": "Text",
+          "id": "summary",
+          "text": "A relaxed three-day Portland itinerary for two travelers.",
+        },
+        {
+          "component": "Text",
+          "id": "experience-no-side-effects",
+          "text": "No real booking is created; no external trip, booking, or calendar system has been changed.",
+        },
+        {
+          "child": "trip-details-column",
+          "component": "Card",
+          "id": "trip-details-card",
+        },
+        {
+          "children": [
+            "destination",
+            "dates",
+            "travelers",
+            "budget",
+            "pace",
+            "lodging-area",
+            "lodging-rationale",
+          ],
+          "component": "Column",
+          "id": "trip-details-column",
+        },
+        {
+          "component": "TextField",
+          "id": "destination",
+          "label": "Destination",
+          "value": {
+            "path": "/trip/destination",
+          },
+        },
+        {
+          "component": "TextField",
+          "id": "dates",
+          "label": "Dates",
+          "value": {
+            "path": "/trip/dates",
+          },
+        },
+        {
+          "component": "TextField",
+          "id": "travelers",
+          "label": "Travelers",
+          "value": {
+            "path": "/trip/travelers",
+          },
+          "variant": "number",
+        },
+        {
+          "component": "TextField",
+          "id": "budget",
+          "label": "Budget",
+          "value": {
+            "path": "/trip/budget",
+          },
+        },
+        {
+          "component": "TextField",
+          "id": "pace",
+          "label": "Pace",
+          "value": {
+            "path": "/trip/pace",
+          },
+        },
+        {
+          "component": "TextField",
+          "id": "lodging-area",
+          "label": "Lodging area",
+          "value": {
+            "path": "/trip/lodging/area",
+          },
+        },
+        {
+          "component": "Text",
+          "id": "lodging-rationale",
+          "text": {
+            "path": "/trip/lodging/rationale",
+          },
+        },
+        {
+          "component": "Text",
+          "id": "days-title",
+          "text": "Daily itinerary",
+          "variant": "h2",
+        },
+        {
+          "component": "Tabs",
+          "id": "days-tabs",
+          "tabs": [
+            {
+              "child": "day-day-one-pane",
+              "title": "Day 1",
+            },
+            {
+              "child": "day-day-two-pane",
+              "title": "Day 2",
+            },
+          ],
+        },
+        {
+          "children": [
+            "day-day-one-theme",
+            "activity-day-one-arrive-check-in",
+            "activity-day-one-dinner-walk",
+          ],
+          "component": "Column",
+          "id": "day-day-one-pane",
+        },
+        {
+          "component": "Text",
+          "id": "day-day-one-theme",
+          "text": "Arrival and neighborhood food",
+        },
+        {
+          "child": "activity-day-one-arrive-check-in-body",
+          "component": "Card",
+          "id": "activity-day-one-arrive-check-in",
+        },
+        {
+          "child": "activity-day-one-dinner-walk-body",
+          "component": "Card",
+          "id": "activity-day-one-dinner-walk",
+        },
+        {
+          "children": [
+            "activity-day-one-arrive-check-in-title",
+            "activity-day-one-arrive-check-in-meta",
+            "activity-day-one-arrive-check-in-note",
+          ],
+          "component": "Column",
+          "id": "activity-day-one-arrive-check-in-body",
+        },
+        {
+          "children": [
+            "activity-day-one-dinner-walk-title",
+            "activity-day-one-dinner-walk-meta",
+            "activity-day-one-dinner-walk-note",
+          ],
+          "component": "Column",
+          "id": "activity-day-one-dinner-walk-body",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-one-arrive-check-in-title",
+          "text": "Afternoon: Arrive and check in",
+          "variant": "h3",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-one-arrive-check-in-meta",
+          "text": "Pearl District / 1 hour",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-one-arrive-check-in-note",
+          "text": "Settle in before dinner.",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-one-dinner-walk-title",
+          "text": "Evening: Dinner and walk",
+          "variant": "h3",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-one-dinner-walk-meta",
+          "text": "Northwest Portland / 3 hours",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-one-dinner-walk-note",
+          "text": "Pick a casual restaurant and walk nearby streets.",
+        },
+        {
+          "children": [
+            "day-day-two-theme",
+            "activity-day-two-farmers-market",
+            "activity-day-two-japanese-garden",
+          ],
+          "component": "Column",
+          "id": "day-day-two-pane",
+        },
+        {
+          "component": "Text",
+          "id": "day-day-two-theme",
+          "text": "Markets and gardens",
+        },
+        {
+          "child": "activity-day-two-farmers-market-body",
+          "component": "Card",
+          "id": "activity-day-two-farmers-market",
+        },
+        {
+          "child": "activity-day-two-japanese-garden-body",
+          "component": "Card",
+          "id": "activity-day-two-japanese-garden",
+        },
+        {
+          "children": [
+            "activity-day-two-farmers-market-title",
+            "activity-day-two-farmers-market-meta",
+            "activity-day-two-farmers-market-note",
+          ],
+          "component": "Column",
+          "id": "activity-day-two-farmers-market-body",
+        },
+        {
+          "children": [
+            "activity-day-two-japanese-garden-title",
+            "activity-day-two-japanese-garden-meta",
+            "activity-day-two-japanese-garden-note",
+          ],
+          "component": "Column",
+          "id": "activity-day-two-japanese-garden-body",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-two-farmers-market-title",
+          "text": "Morning: Farmers market",
+          "variant": "h3",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-two-farmers-market-meta",
+          "text": "PSU / 2 hours",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-two-farmers-market-note",
+          "text": "Sample local food and coffee.",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-two-japanese-garden-title",
+          "text": "Afternoon: Japanese Garden",
+          "variant": "h3",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-two-japanese-garden-meta",
+          "text": "Washington Park / 3 hours",
+        },
+        {
+          "component": "Text",
+          "id": "activity-day-two-japanese-garden-note",
+          "text": "Keep the afternoon slow and scenic.",
+        },
+        {
+          "child": "logistics-column",
+          "component": "Card",
+          "id": "logistics-card",
+        },
+        {
+          "children": [
+            "logistics-title",
+            "arrival",
+            "local-transport",
+            "budget-note",
+          ],
+          "component": "Column",
+          "id": "logistics-column",
+        },
+        {
+          "component": "Text",
+          "id": "logistics-title",
+          "text": "Logistics",
+          "variant": "h2",
+        },
+        {
+          "component": "Text",
+          "id": "arrival",
+          "text": "Arrival: Arrive Friday afternoon.",
+        },
+        {
+          "component": "Text",
+          "id": "local-transport",
+          "text": "Local transport: Use light rail, streetcar, rideshare, and walking.",
+        },
+        {
+          "component": "Text",
+          "id": "budget-note",
+          "text": "Budget note: Keep lodging and meals balanced to stay near $900.",
+        },
+        {
+          "align": "center",
+          "children": [
+            "travel-action-save-itinerary",
+            "travel-action-refine-budget",
+          ],
+          "component": "Row",
+          "id": "actions-row",
+        },
+        {
+          "action": {
+            "event": {
+              "context": {
+                "days": {
+                  "path": "/days",
+                },
+                "trip": {
+                  "path": "/trip",
+                },
+              },
+              "name": "save-itinerary",
+            },
+          },
+          "child": "travel-action-save-itinerary-label",
+          "component": "Button",
+          "id": "travel-action-save-itinerary",
+          "variant": "primary",
+        },
+        {
+          "action": {
+            "event": {
+              "context": {
+                "days": {
+                  "path": "/days",
+                },
+                "trip": {
+                  "path": "/trip",
+                },
+              },
+              "name": "refine-budget",
+            },
+          },
+          "child": "travel-action-refine-budget-label",
+          "component": "Button",
+          "id": "travel-action-refine-budget",
+          "variant": "default",
+        },
+        {
+          "component": "Text",
+          "id": "travel-action-save-itinerary-label",
+          "text": "Save itinerary",
+        },
+        {
+          "component": "Text",
+          "id": "travel-action-refine-budget-label",
+          "text": "Refine budget",
+        },
+      ],
+      "surfaceId": "travel-itinerary",
+    },
+    "version": "v0.9",
+  },
+]
+`;

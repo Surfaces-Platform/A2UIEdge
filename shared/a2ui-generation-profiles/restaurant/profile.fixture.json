@@ -1,0 +1,143 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_generation_profile",
+  "profile_id": "restaurant.a2ui-generation-profile.v0_1",
+  "feature_intent": "Generate a restaurant booking surface with constrained A2UI output.",
+  "surface_domain": "restaurant",
+  "allowed_a2ui_components": [
+    "Column",
+    "Row",
+    "Card",
+    "Text",
+    "TextField",
+    "Button"
+  ],
+  "visual_rules": {
+    "recipe_id": "elevated-consistent-v1",
+    "surface_tone": "monochrome",
+    "density": "comfortable",
+    "hierarchy": {
+      "page_title": "h1",
+      "section": "h2",
+      "item": "h3"
+    },
+    "grouping": {
+      "header_card": true,
+      "details_card": true,
+      "section_cards": true,
+      "tabbed_repeated_entities": false
+    },
+    "action_emphasis": {
+      "max_primary_actions": 1,
+      "secondary_variant": "borderless"
+    },
+    "theme": {
+      "primaryColor": "#111111",
+      "agentDisplayName": "AJKit"
+    }
+  },
+  "layout_rules": {
+    "max_restaurant_cards": 4,
+    "max_primary_actions": 3,
+    "required_component_ids": [
+      "root",
+      "header-card",
+      "details-card",
+      "restaurant-list-title",
+      "actions-row"
+    ],
+    "required_sections": [
+      "request summary",
+      "booking details",
+      "candidate restaurants",
+      "primary actions"
+    ]
+  },
+  "data_rules": {
+    "required_booking_fields": [
+      "partySize",
+      "dateTime",
+      "cuisine",
+      "location"
+    ],
+    "required_restaurant_fields": [
+      "id",
+      "name",
+      "cuisine",
+      "area",
+      "availability",
+      "note"
+    ],
+    "required_data_paths": [
+      "/booking",
+      "/restaurants",
+      "/booking/partySize",
+      "/booking/dateTime",
+      "/booking/cuisine",
+      "/booking/location"
+    ]
+  },
+  "action_rules": {
+    "allowed_event_ids": [
+      "confirm-reservation",
+      "refine-search"
+    ],
+    "required_context_paths": [
+      "/booking",
+      "/restaurants"
+    ],
+    "rules": [
+      "Actions must be serializable A2UI event payloads.",
+      "Actions must include booking and restaurants context paths.",
+      "Generated restaurant surfaces must not claim a real reservation was made."
+    ]
+  },
+  "accessibility_rules": {
+    "visible_labels": [
+      "Every TextField must have a visible label.",
+      "Every Button must resolve to visible text."
+    ],
+    "heading_hierarchy": [
+      "One h1 title is required.",
+      "Candidate restaurants must be introduced by an h2 section title."
+    ],
+    "button_text": [
+      "Button labels must be user-actionable and non-empty."
+    ],
+    "focus_safe_actions": [
+      "Button actions must use approved event IDs and must not perform direct side effects."
+    ]
+  },
+  "runtime_budget": {
+    "max_message_count": 4,
+    "max_surface_components": 44,
+    "ajkit_hot_path_calls": 0
+  },
+  "provenance": {
+    "workflow_id": "workflow.ai-ui-generation",
+    "guardrail_ids": [
+      "guardrail.spec-completeness",
+      "guardrail.frontend-output-contract",
+      "guardrail.runtime-cost",
+      "guardrail.provenance-escalation"
+    ],
+    "guideline_profile_ids": [
+      "guideline-profile.ai-ui-generation-authority",
+      "guideline-profile.ai-ui-review-checks"
+    ],
+    "constraint_pack_ids": [
+      "constraint-pack.ai-ui-no-design-system"
+    ],
+    "example_ids": [
+      "example.ui-generation.component-mapping-name-only-drift",
+      "example.ui-generation.primitive-sprawl-drift",
+      "example.ui-generation.missing-accessibility-api-drift"
+    ],
+    "exported_by": "agenticjudgmentkit-mcp"
+  },
+  "escalation_items": [
+    "Escalate when the surface needs components outside the approved A2UI set.",
+    "Escalate when requested restaurant actions imply real booking, payment, or external side effects.",
+    "Escalate when generated intent cannot satisfy required data, layout, action, or accessibility rules."
+  ]
+}

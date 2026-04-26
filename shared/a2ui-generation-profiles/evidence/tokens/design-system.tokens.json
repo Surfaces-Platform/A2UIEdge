@@ -1,0 +1,39 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "$value": "#ffffff",
+      "$description": "Primary generated surface"
+    },
+    "text": {
+      "$value": "#171717",
+      "$description": "Primary readable text"
+    },
+    "border": {
+      "$value": "#d4d4d4",
+      "$description": "Default divider and frame border"
+    },
+    "muted": {
+      "$value": "#737373",
+      "$description": "Secondary text"
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "xs": {
+      "$value": "4px"
+    },
+    "sm": {
+      "$value": "8px"
+    },
+    "md": {
+      "$value": "16px"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "2px"
+    }
+  }
+}

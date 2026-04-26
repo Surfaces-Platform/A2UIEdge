@@ -1,4 +1,14 @@
 import type { RestaurantUiIntent } from './restaurantIntent';
+import { headingString } from './a2uiText';
+import {
+  contentFramingFromExperience,
+  createSurfaceTheme,
+  experiencePriorityPlacesItemsFirst,
+  noSideEffectReminderFromExperience,
+  secondaryActionVariant,
+  sectionLabelFromExperience,
+  type A2uiCompilerOptions,
+} from './a2uiVisualRules';
 
 const surfaceId = 'restaurant-booking';
 const catalogId = 'https://a2ui.org/specification/v0_9/basic_catalog.json';
@@ -13,15 +23,34 @@ function path(value: string) {
   return { path: value };
 }
 
-export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiMessage[] {
-  const restaurantItemIds = intent.restaurants.map((restaurant) => `restaurant-${restaurant.id}`);
+export function compileRestaurantIntentToA2ui(
+  intent: RestaurantUiIntent,
+  options: A2uiCompilerOptions = {},
+): A2uiMessage[] {
+  const restaurants = intent.restaurants.map((restaurant) => ({
+    ...restaurant,
+    name: headingString(restaurant.name),
+  }));
+  const restaurantItemIds = restaurants.map((restaurant) => `restaurant-${restaurant.id}`);
   const actionIds = intent.primaryActions.map((action) => `action-${action.id}`);
+  const framing = contentFramingFromExperience(options);
+  const noSideEffectReminder = noSideEffectReminderFromExperience(options);
+  const headerChildren = [
+    'title',
+    'summary',
+    ...(framing ? ['experience-framing'] : []),
+    ...(noSideEffectReminder ? ['experience-no-side-effects'] : []),
+  ];
+  const itemSectionChildren = ['restaurant-list-title', ...restaurantItemIds];
+  const rootChildren = experiencePriorityPlacesItemsFirst(options)
+    ? ['header-card', ...itemSectionChildren, 'details-card', 'actions-row']
+    : ['header-card', 'details-card', ...itemSectionChildren, 'actions-row'];
 
   const components = [
     {
       id: 'root',
       component: 'Column',
-      children: ['header-card', 'details-card', 'restaurant-list-title', ...restaurantItemIds, 'actions-row'],
+      children: rootChildren,
     },
     {
       id: 'header-card',
@@ -31,12 +60,12 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
     {
       id: 'header-column',
       component: 'Column',
-      children: ['title', 'summary'],
+      children: headerChildren,
     },
     {
       id: 'title',
       component: 'Text',
-      text: literalString(intent.title),
+      text: literalString(headingString(intent.title)),
       variant: 'h1',
     },
     {
@@ -44,6 +73,24 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
       component: 'Text',
       text: literalString(intent.summary),
     },
+    ...(framing
+      ? [
+          {
+            id: 'experience-framing',
+            component: 'Text',
+            text: literalString(framing),
+          },
+        ]
+      : []),
+    ...(noSideEffectReminder
+      ? [
+          {
+            id: 'experience-no-side-effects',
+            component: 'Text',
+            text: literalString(noSideEffectReminder),
+          },
+        ]
+      : []),
     {
       id: 'details-card',
       component: 'Card',
@@ -82,15 +129,15 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
     {
       id: 'restaurant-list-title',
       component: 'Text',
-      text: literalString('Candidate restaurants'),
+      text: literalString(sectionLabelFromExperience(options, 'items', 'Candidate restaurants')),
       variant: 'h2',
     },
-    ...intent.restaurants.map((restaurant) => ({
+    ...restaurants.map((restaurant) => ({
       id: `restaurant-${restaurant.id}`,
       component: 'Card',
       child: `restaurant-${restaurant.id}-body`,
     })),
-    ...intent.restaurants.map((restaurant) => ({
+    ...restaurants.map((restaurant) => ({
       id: `restaurant-${restaurant.id}-body`,
       component: 'Column',
       children: [
@@ -99,7 +146,7 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
         `restaurant-${restaurant.id}-note`,
       ],
     })),
-    ...intent.restaurants.flatMap((restaurant) => [
+    ...restaurants.flatMap((restaurant) => [
       {
         id: `restaurant-${restaurant.id}-name`,
         component: 'Text',
@@ -127,7 +174,7 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
       id: `action-${action.id}`,
       component: 'Button',
       child: `action-${action.id}-label`,
-      variant: action.id === intent.primaryActions[0]?.id ? 'primary' : 'default',
+      variant: action.id === intent.primaryActions[0]?.id ? 'primary' : secondaryActionVariant(options),
       action: {
         event: {
           name: action.id,
@@ -151,6 +198,7 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
       createSurface: {
         surfaceId,
         catalogId,
+        ...(createSurfaceTheme(options) ? { theme: createSurfaceTheme(options) } : {}),
       },
     },
     {
@@ -171,7 +219,7 @@ export function compileRestaurantIntentToA2ui(intent: RestaurantUiIntent): A2uiM
       updateDataModel: {
         surfaceId,
         path: '/restaurants',
-        value: intent.restaurants,
+        value: restaurants,
       },
     },
     {

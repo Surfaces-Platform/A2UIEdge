@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "a2ui-generation-profile-package/v0.1",
+  "packageId": "local.ajkit.a2ui-generation-profile.issue-triage.v0_1",
+  "packageVersion": "0.1.0",
+  "source": {
+    "type": "agentic-judgment-kit-generation-profile",
+    "root": "shared/a2ui-generation-profiles/issue-triage",
+    "profile": "profile.fixture.json",
+    "adapters": {
+      "storybookCsf": {
+        "root": "shared/a2ui-generation-profiles/evidence/storybook",
+        "stories": [
+          "Button.stories.tsx",
+          "Card.stories.tsx",
+          "TextField.stories.tsx",
+          "Tabs.stories.tsx",
+          "DataTable.stories.tsx"
+        ]
+      }
+    }
+  },
+  "renderer": {
+    "framework": "react",
+    "a2uiVersion": "0.9"
+  },
+  "productSurface": {
+    "domain": "issue-triage",
+    "surfaceId": "issue-triage",
+    "intentContract": "IssueTriageUiIntent",
+    "compiler": "compileIssueTriageIntentToA2ui"
+  },
+  "entrypoints": {
+    "intentContract": "../../issueTriageIntent.ts",
+    "compiler": "../../issueTriageA2uiCompiler.ts",
+    "validation": "validate.ts"
+  },
+  "allowedA2uiComponents": [
+    "Column",
+    "Row",
+    "Card",
+    "Text",
+    "TextField",
+    "Button",
+    "Tabs"
+  ],
+  "validation": {
+    "fixtures": "examples.ts",
+    "generationProfileValidator": "validate.ts"
+  }
+}

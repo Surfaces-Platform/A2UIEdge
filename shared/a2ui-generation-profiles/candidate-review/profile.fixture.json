@@ -1,0 +1,162 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_generation_profile",
+  "profile_id": "candidate-review.a2ui-generation-profile.v0_1",
+  "feature_intent": "Generate a hiring candidate review surface with constrained A2UI output.",
+  "surface_domain": "candidate-review",
+  "allowed_a2ui_components": [
+    "Column",
+    "Row",
+    "Card",
+    "Text",
+    "TextField",
+    "Button",
+    "Tabs"
+  ],
+  "visual_rules": {
+    "recipe_id": "elevated-consistent-v1",
+    "surface_tone": "monochrome",
+    "density": "comfortable",
+    "hierarchy": {
+      "page_title": "h1",
+      "section": "h2",
+      "item": "h3"
+    },
+    "grouping": {
+      "header_card": true,
+      "details_card": true,
+      "section_cards": true,
+      "tabbed_repeated_entities": true
+    },
+    "action_emphasis": {
+      "max_primary_actions": 1,
+      "secondary_variant": "borderless"
+    },
+    "theme": {
+      "primaryColor": "#111111",
+      "agentDisplayName": "AJKit"
+    }
+  },
+  "layout_rules": {
+    "min_candidates": 2,
+    "max_candidates": 4,
+    "max_primary_actions": 3,
+    "required_component_ids": [
+      "root",
+      "header-card",
+      "role-details-card",
+      "criteria-card",
+      "candidate-tabs",
+      "actions-row"
+    ],
+    "required_sections": [
+      "role details",
+      "review criteria",
+      "candidate tabs",
+      "recommendation area",
+      "primary actions"
+    ]
+  },
+  "data_rules": {
+    "required_role_fields": [
+      "title",
+      "team",
+      "level",
+      "location",
+      "hiringGoal"
+    ],
+    "required_candidate_fields": [
+      "id",
+      "name",
+      "currentRole",
+      "experience",
+      "summary",
+      "strengths",
+      "concerns",
+      "recommendation",
+      "interviewFocus"
+    ],
+    "min_review_criteria": 3,
+    "max_review_criteria": 5,
+    "min_strengths_per_candidate": 2,
+    "max_strengths_per_candidate": 4,
+    "min_concerns_per_candidate": 1,
+    "max_concerns_per_candidate": 3,
+    "min_interview_focus_per_candidate": 2,
+    "max_interview_focus_per_candidate": 4,
+    "required_data_paths": [
+      "/role",
+      "/candidates",
+      "/role/title",
+      "/role/team",
+      "/role/level",
+      "/role/location",
+      "/role/hiringGoal"
+    ]
+  },
+  "action_rules": {
+    "allowed_event_ids": [
+      "advance-candidate",
+      "schedule-panel",
+      "request-more-signal"
+    ],
+    "required_context_paths": [
+      "/role",
+      "/candidates"
+    ],
+    "rules": [
+      "Actions must be serializable A2UI event payloads.",
+      "Actions must include role and candidates context paths.",
+      "Generated hiring surfaces must not imply real scheduling, background checks, or external side effects."
+    ]
+  },
+  "accessibility_rules": {
+    "visible_labels": [
+      "Every TextField must have a visible label.",
+      "Tabs must expose visible candidate labels.",
+      "Every Button must resolve to visible text."
+    ],
+    "heading_hierarchy": [
+      "One h1 title is required.",
+      "Role details, review criteria, candidates, and recommendation areas must be introduced with h2 headings."
+    ],
+    "button_text": [
+      "Button labels must be user-actionable and non-empty."
+    ],
+    "focus_safe_actions": [
+      "Tabs and buttons must use approved serializable actions and must not perform direct side effects."
+    ]
+  },
+  "runtime_budget": {
+    "max_message_count": 4,
+    "max_surface_components": 154,
+    "ajkit_hot_path_calls": 0
+  },
+  "provenance": {
+    "workflow_id": "workflow.ai-ui-generation",
+    "guardrail_ids": [
+      "guardrail.spec-completeness",
+      "guardrail.frontend-output-contract",
+      "guardrail.runtime-cost",
+      "guardrail.provenance-escalation"
+    ],
+    "guideline_profile_ids": [
+      "guideline-profile.ai-ui-generation-authority",
+      "guideline-profile.ai-ui-review-checks"
+    ],
+    "constraint_pack_ids": [
+      "constraint-pack.ai-ui-no-design-system"
+    ],
+    "example_ids": [
+      "example.ui-generation.component-mapping-name-only-drift",
+      "example.ui-generation.primitive-sprawl-drift",
+      "example.ui-generation.missing-accessibility-api-drift"
+    ],
+    "exported_by": "agenticjudgmentkit-mcp"
+  },
+  "escalation_items": [
+    "Escalate when the surface needs components outside the approved A2UI set.",
+    "Escalate when requested hiring actions imply real scheduling, messaging, or external side effects.",
+    "Escalate when generated intent cannot satisfy required data, layout, action, or accessibility rules."
+  ]
+}

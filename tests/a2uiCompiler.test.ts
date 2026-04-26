@@ -63,4 +63,31 @@ describe('compileRestaurantIntentToA2ui', () => {
       action: { event: { name: 'confirm-reservation' } },
     });
   });
+
+  it('strips leading Markdown heading markers from generated restaurant headings', () => {
+    const messages = compileRestaurantIntentToA2ui({
+      ...intent,
+      title: '## Dinner near Hayes Valley',
+      restaurants: [{ ...intent.restaurants[0]!, name: '### Bella Sera' }],
+    });
+    const update = messages.find((message) => 'updateComponents' in message);
+    const components = (update?.updateComponents as { components: Array<Record<string, unknown>> }).components;
+    const restaurantsDataModel = messages.find(
+      (message) => (message.updateDataModel as { path?: string } | undefined)?.path === '/restaurants',
+    )?.updateDataModel as { value?: Array<{ name?: string }> } | undefined;
+
+    expect(components.find((component) => component.id === 'title')).toMatchObject({
+      text: 'Dinner near Hayes Valley',
+      variant: 'h1',
+    });
+    expect(components.find((component) => component.id === 'restaurant-bella-sera-name')).toMatchObject({
+      text: 'Bella Sera',
+      variant: 'h3',
+    });
+    expect(components.find((component) => component.id === 'restaurant-list-title')).toMatchObject({
+      text: 'Candidate restaurants',
+      variant: 'h2',
+    });
+    expect(restaurantsDataModel?.value?.[0]?.name).toBe('Bella Sera');
+  });
 });
