@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_generation_profile",
+  "profile_id": "lesson-plan.a2ui-generation-profile.v0_1",
+  "feature_intent": "Generate an adaptive lesson planning surface with constrained A2UI output.",
+  "surface_domain": "lesson-plan",
+  "allowed_a2ui_components": ["Column", "Row", "Card", "Text", "TextField", "Button", "Tabs"],
+  "visual_rules": {
+    "recipe_id": "elevated-consistent-v1",
+    "surface_tone": "monochrome",
+    "density": "comfortable",
+    "hierarchy": { "page_title": "h1", "section": "h2", "item": "h3" },
+    "grouping": {
+      "header_card": true,
+      "details_card": true,
+      "section_cards": true,
+      "tabbed_repeated_entities": true
+    },
+    "action_emphasis": { "max_primary_actions": 1, "secondary_variant": "borderless" },
+    "theme": { "primaryColor": "#111111", "agentDisplayName": "AJKit" }
+  },
+  "layout_rules": {
+    "min_items": 2,
+    "max_items": 5,
+    "max_primary_actions": 3,
+    "required_component_ids": ["root", "header-card", "context-details-card", "criteria-card", "item-tabs", "actions-row"],
+    "required_sections": ["class context", "success criteria", "activities", "primary actions"]
+  },
+  "data_rules": {
+    "context_path": "/lesson",
+    "items_path": "/activities",
+    "criteria_key": "successCriteria",
+    "required_context_fields": ["subject", "gradeBand", "duration", "learnerNeeds", "learningGoal"],
+    "required_item_fields": ["id", "title", "mode", "duration", "summary", "materials", "accessibilitySupports", "assessmentSignal", "teacherMove", "studentOutcome"],
+    "min_criteria": 3,
+    "max_criteria": 5,
+    "min_details_per_item": 2,
+    "max_details_per_item": 4,
+    "min_supports_per_item": 1,
+    "max_supports_per_item": 4,
+    "required_data_paths": ["/lesson", "/activities", "/lesson/subject", "/lesson/gradeBand", "/lesson/duration", "/lesson/learnerNeeds", "/lesson/learningGoal"]
+  },
+  "action_rules": {
+    "allowed_event_ids": ["adapt-difficulty", "create-materials", "plan-assessment"],
+    "required_context_paths": ["/lesson", "/activities"],
+    "rules": [
+      "Actions must be serializable A2UI event payloads.",
+      "Actions must include lesson and activity context paths.",
+      "Generated lesson planning surfaces must not claim real classroom, LMS, grading, or family communication side effects."
+    ]
+  },
+  "accessibility_rules": {
+    "visible_labels": ["Every TextField must have a visible label.", "Tabs must expose visible activity labels.", "Every Button must resolve to visible text."],
+    "heading_hierarchy": ["One h1 title is required.", "Class context, success criteria, activities, and assessment areas must use h2 headings."],
+    "button_text": ["Button labels must be user-actionable and non-empty."],
+    "focus_safe_actions": ["Tabs and buttons must use approved serializable actions and must not perform direct side effects."]
+  },
+  "runtime_budget": { "max_message_count": 4, "max_surface_components": 180, "ajkit_hot_path_calls": 0 },
+  "provenance": {
+    "workflow_id": "workflow.ai-ui-generation",
+    "guardrail_ids": ["guardrail.spec-completeness", "guardrail.frontend-output-contract", "guardrail.runtime-cost", "guardrail.provenance-escalation"],
+    "guideline_profile_ids": ["guideline-profile.ai-ui-generation-authority", "guideline-profile.ai-ui-review-checks"],
+    "constraint_pack_ids": ["constraint-pack.ai-ui-no-design-system"],
+    "example_ids": ["example.ui-generation.component-mapping-name-only-drift", "example.ui-generation.primitive-sprawl-drift", "example.ui-generation.missing-accessibility-api-drift"],
+    "exported_by": "agenticjudgmentkit-mcp"
+  },
+  "escalation_items": [
+    "Escalate when the surface needs components outside the approved A2UI set.",
+    "Escalate when requested lesson planning actions imply real grading, student records, LMS updates, messages, or special-education decisions.",
+    "Escalate when generated intent cannot satisfy required data, layout, action, or accessibility rules."
+  ]
+}

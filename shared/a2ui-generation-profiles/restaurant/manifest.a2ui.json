@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "a2ui-generation-profile-package/v0.1",
+  "packageId": "local.ajkit.a2ui-generation-profile.restaurant.v0_1",
+  "packageVersion": "0.1.0",
+  "source": {
+    "type": "agentic-judgment-kit-generation-profile",
+    "root": "shared/a2ui-generation-profiles/restaurant",
+    "profile": "profile.fixture.json",
+    "adapters": {
+      "storybookCsf": {
+        "root": "shared/a2ui-generation-profiles/evidence/storybook",
+        "stories": [
+          "Button.stories.tsx",
+          "Card.stories.tsx",
+          "TextField.stories.tsx",
+          "Tabs.stories.tsx",
+          "DataTable.stories.tsx"
+        ]
+      }
+    }
+  },
+  "renderer": {
+    "framework": "react",
+    "a2uiVersion": "0.9"
+  },
+  "productSurface": {
+    "domain": "restaurant",
+    "surfaceId": "restaurant-booking",
+    "intentContract": "RestaurantUiIntent",
+    "compiler": "compileRestaurantIntentToA2ui"
+  },
+  "entrypoints": {
+    "intentContract": "../../restaurantIntent.ts",
+    "compiler": "../../a2uiCompiler.ts",
+    "validation": "validate.ts"
+  },
+  "allowedA2uiComponents": [
+    "Column",
+    "Row",
+    "Card",
+    "Text",
+    "TextField",
+    "Button"
+  ],
+  "validation": {
+    "fixtures": "examples.ts",
+    "generationProfileValidator": "validate.ts"
+  }
+}

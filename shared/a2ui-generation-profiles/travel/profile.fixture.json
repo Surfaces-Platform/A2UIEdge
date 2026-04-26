@@ -1,0 +1,172 @@
+{
+  "version": "1.0.0",
+  "kind": "a2ui_generation_profile",
+  "profile_id": "travel.a2ui-generation-profile.v0_1",
+  "feature_intent": "Generate a weekend travel itinerary surface with constrained A2UI output.",
+  "surface_domain": "travel",
+  "allowed_a2ui_components": [
+    "Column",
+    "Row",
+    "Card",
+    "Text",
+    "TextField",
+    "Button",
+    "Tabs"
+  ],
+  "visual_rules": {
+    "recipe_id": "elevated-consistent-v1",
+    "surface_tone": "monochrome",
+    "density": "comfortable",
+    "hierarchy": {
+      "page_title": "h1",
+      "section": "h2",
+      "item": "h3"
+    },
+    "grouping": {
+      "header_card": true,
+      "details_card": true,
+      "section_cards": true,
+      "tabbed_repeated_entities": true
+    },
+    "action_emphasis": {
+      "max_primary_actions": 1,
+      "secondary_variant": "borderless"
+    },
+    "theme": {
+      "primaryColor": "#111111",
+      "agentDisplayName": "AJKit"
+    }
+  },
+  "layout_rules": {
+    "min_day_plans": 2,
+    "max_day_plans": 4,
+    "min_activities_per_day": 2,
+    "max_activities_per_day": 4,
+    "max_primary_actions": 3,
+    "required_component_ids": [
+      "root",
+      "header-card",
+      "trip-details-card",
+      "days-title",
+      "days-tabs",
+      "logistics-card",
+      "actions-row"
+    ],
+    "required_sections": [
+      "trip summary",
+      "trip details",
+      "daily itinerary",
+      "logistics",
+      "primary actions"
+    ]
+  },
+  "data_rules": {
+    "required_trip_fields": [
+      "destination",
+      "dates",
+      "travelers",
+      "budget",
+      "pace"
+    ],
+    "required_lodging_fields": [
+      "area",
+      "rationale"
+    ],
+    "required_logistics_fields": [
+      "arrival",
+      "localTransport",
+      "budgetNote"
+    ],
+    "required_day_fields": [
+      "id",
+      "title",
+      "theme",
+      "activities"
+    ],
+    "required_activity_fields": [
+      "id",
+      "timeOfDay",
+      "title",
+      "location",
+      "duration",
+      "note"
+    ],
+    "required_data_paths": [
+      "/trip",
+      "/days",
+      "/trip/destination",
+      "/trip/dates",
+      "/trip/travelers",
+      "/trip/budget",
+      "/trip/pace",
+      "/trip/lodging/area",
+      "/trip/lodging/rationale"
+    ]
+  },
+  "action_rules": {
+    "allowed_event_ids": [
+      "save-itinerary",
+      "refine-budget",
+      "swap-activity"
+    ],
+    "required_context_paths": [
+      "/trip",
+      "/days"
+    ],
+    "rules": [
+      "Actions must be serializable A2UI event payloads.",
+      "Actions must include trip and days context paths.",
+      "Generated travel surfaces must not claim real booking, inventory, pricing, or availability."
+    ]
+  },
+  "accessibility_rules": {
+    "visible_labels": [
+      "Every TextField must have a visible label.",
+      "Tabs must expose visible day labels.",
+      "Every Button must resolve to visible text."
+    ],
+    "heading_hierarchy": [
+      "One h1 title is required.",
+      "Daily itinerary must be introduced by an h2 section title.",
+      "Logistics must be introduced by an h2 section title."
+    ],
+    "button_text": [
+      "Button labels must be user-actionable and non-empty."
+    ],
+    "focus_safe_actions": [
+      "Tabs and buttons must use approved serializable actions and must not perform direct side effects."
+    ]
+  },
+  "runtime_budget": {
+    "max_message_count": 4,
+    "max_surface_components": 117,
+    "ajkit_hot_path_calls": 0
+  },
+  "provenance": {
+    "workflow_id": "workflow.ai-ui-generation",
+    "guardrail_ids": [
+      "guardrail.spec-completeness",
+      "guardrail.frontend-output-contract",
+      "guardrail.runtime-cost",
+      "guardrail.provenance-escalation"
+    ],
+    "guideline_profile_ids": [
+      "guideline-profile.ai-ui-generation-authority",
+      "guideline-profile.ai-ui-review-checks"
+    ],
+    "constraint_pack_ids": [
+      "constraint-pack.ai-ui-no-design-system"
+    ],
+    "example_ids": [
+      "example.ui-generation.component-mapping-name-only-drift",
+      "example.ui-generation.primitive-sprawl-drift",
+      "example.ui-generation.missing-accessibility-api-drift"
+    ],
+    "exported_by": "agenticjudgmentkit-mcp"
+  },
+  "escalation_items": [
+    "Escalate when the surface needs components outside the approved A2UI set.",
+    "Escalate when requested travel actions imply real booking, payment, pricing, or external side effects.",
+    "Escalate when generated intent cannot satisfy required data, layout, action, or accessibility rules."
+  ]
+}
