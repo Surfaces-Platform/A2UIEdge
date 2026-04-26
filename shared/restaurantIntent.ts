@@ -1,5 +1,14 @@
 import { z } from 'zod';
 
+export const restaurantActionIds = ['confirm-reservation', 'refine-search'] as const;
+
+const RestaurantActionSchema = z
+  .object({
+    id: z.enum(restaurantActionIds),
+    label: z.string().min(1),
+  })
+  .strict();
+
 export const RestaurantUiIntentSchema = z
   .object({
     title: z.string().min(1),
@@ -24,14 +33,7 @@ export const RestaurantUiIntentSchema = z
       .min(1)
       .max(4),
     primaryActions: z
-      .array(
-        z
-          .object({
-            id: z.string().regex(/^[a-z0-9-]+$/),
-            label: z.string().min(1),
-          })
-          .strict(),
-      )
+      .array(RestaurantActionSchema)
       .min(1)
       .max(3),
   })
@@ -73,7 +75,7 @@ export const restaurantUiIntentJsonSchema = {
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', pattern: '^[a-z0-9-]+$' },
+          id: { type: 'string', enum: restaurantActionIds },
           label: { type: 'string' },
         },
         required: ['id', 'label'],
